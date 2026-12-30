@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Zirui Chen">
+  <meta name="description" content="Corrections to Diffploit and VESTA, a clarification on migration times, and notes on the LUMEN and VESTA replication packages.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Paper corrections · Zirui Chen</title>
+  <link rel="icon" href="img/zirui.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="stylesheet.css?v=20261230-corrections">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="site-header page-shell">
+    <a class="site-name" href="index.html">Zirui Chen</a>
+    <a class="back-link" href="index.html">← Back to home</a>
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden>
+      <svg class="sun-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+      </svg>
+      <svg class="moon-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+      </svg>
+    </button>
+  </header>
+
+  <main class="page-shell corrections">
+    <header class="corrections-intro">
+      <time datetime="2026-12-30">December 30, 2026</time>
+      <h1>Paper corrections and clarifications</h1>
+      <p>We used GPT-6.3 Astra in Codex to check the experimental results reported in our published papers. We found a few minor issues and have documented the corrections and clarifications below.</p>
+      <details class="review-prompt" id="prompt">
+        <summary>View the original review prompt (Chinese)</summary>
+        <blockquote lang="zh-CN">实验数据核查prompt
+请作为科研诚信审查专家，深入核查指定论文的实验数据真实性，重点寻找数据造假、随机生成及人为编排痕迹。使用联网搜索和Python实际复算，自动连续执行以下四轮，每轮简报进度，无需等待确认。
+
+第一轮：统计一致性
+逐项核查正文、附录及图表中的均值、标准差、置信区间、样本量、整数分母、理论上下界、加权汇总、排名及提升比例，考虑舍入误差和统计口径。
+
+第二轮：数据溯源
+对照正式稿、预印本、OpenReview、rebuttal、公开代码、原始数据及基线论文。检查基线是否真正实现、实验公平性、选择性汇报、数据泄漏、跨论文数据复用、固定增减、等比缩放、线性插值、重复标准差及曲线复制。
+
+第三轮：随机生成与人为编排
+提取PDF原始矢量坐标，保留绘图顺序，覆盖正文及附录全部散点、曲线、误差带、柱状图和表格。
+
+①有种子检验：搜索Python random、NumPy RandomState、default_rng等生成器的均匀及正态随机流。优先测试0、1、2、3、4、7、24、42、43、123、2025、2026、2027等种子，按需扩大范围。测试连续偏移、分组取样、仿射变换、截断、趋势叠加及累计噪声。
+
+②无种子检验：独立检查分布特征、散点双轴联合结构、去趋势残差、一二阶差分、自相关、异常平滑、局部波动复用、跨曲线共享噪声、跨图连续性、误差带构造公式、末位数字规律及模板化扰动。对适用的长均匀序列增加MT19937统计检验。短序列也要检查。
+
+③尝试反推完整生成公式，使用前段拟合、后段留出验证、错误种子、错位、乱序及独立模拟对照，考虑多重检验和过拟合。
+
+第四轮：反证与综合判断
+寻找并实际验证合理解释，包括模拟实验、示意图、共享数据、统计口径、绘图错误和版本更正。找不到就如实说明。分析潜在造假收益，包括提升性能、降低基线、缩小方差、强化理论、减少实验成本及改变排名，同时寻找无收益和不利反例。
+
+最终逐篇输出：
+1.论文标题、会议、链接
+2.全部作者及对应单位
+3.具体疑点、页码、图表编号及原始数字
+4.复算公式、随机种子、匹配数量及误差
+5.合理解释及验证结果
+6.潜在收益
+7.主观怀疑程度及依据（高、中、低、暂无法判断）
+
+批量核查建立逐篇台账，记录覆盖率及遗漏项，支持断点续查。优先报告证据强的异常，区分数据异常与故意造假，禁止虚构核查过程及执行结果。</blockquote>
+      </details>
+    </header>
+
+    <section class="content-section" id="diffploit" aria-labelledby="diffploit-heading">
+      <h2 id="diffploit-heading">Diffploit <span class="publication-venue">ICSE 2026</span></h2>
+      <div class="section-body">
+        <h3>Successful migrations</h3>
+        <p>We reported inconsistent counts for the main experiment. <a href="https://arxiv.org/pdf/2511.12950#page=7">Section 5.1.1 of the preprint</a> reports 580 successful migrations. The correct count is <strong>590</strong>.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="vesta" aria-labelledby="vesta-heading">
+      <h2 id="vesta-heading">VESTA <span class="publication-venue">ICSE 2024</span></h2>
+      <div class="section-body">
+        <h3>Average time saved with generated tests</h3>
+        <p>In our answer to RQ2, we reported that VESTA saved an average of 7.81 seconds compared with TRANSFER. Using the three pairs of times in <a href="https://arxiv.org/pdf/2312.09564#page=9">Table 6</a>, the average saving is <strong>7.18 seconds</strong>.</p>
+        <p class="calculation">[(31 − 18.71) + (32 − 18.41) + (12 − 16.33)] / 3 ≈ <strong>7.1833 s</strong></p>
+        <p>The difference of about 0.63 seconds exceeds what ordinary rounding can explain.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="ase2026" aria-labelledby="ase-heading">
+      <h2 id="ase-heading">Cross-version study <span class="publication-venue">ASE 2026</span></h2>
+      <div class="section-body">
+        <h3>Shared migration times</h3>
+        <p>In our <a href="https://arxiv.org/pdf/2603.25997#page=10">migration cost analysis</a>, some reported migration times apply to multiple library versions.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="packages" aria-labelledby="packages-heading">
+      <h2 id="packages-heading">Replication packages</h2>
+      <div class="section-body">
+        <h3>LUMEN and VESTA</h3>
+        <p>We found that some information is missing from the <a href="https://github.com/chen-zirui/LUMEN">LUMEN</a> and <a href="https://github.com/chen-zirui/TestMigration">VESTA</a> replication packages. We will add the missing information as soon as possible. For progress updates, please contact <a href="mailto:chenzirui@zju.edu.cn">chenzirui@zju.edu.cn</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-shell">
+    <p>© 2026 Zirui Chen</p>
+    <a href="index.html#publications">Back to publications</a>
+  </footer>
+</body>
+</html>

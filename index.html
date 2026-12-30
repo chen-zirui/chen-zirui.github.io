@@ -8,21 +8,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>Zirui Chen · Software Engineering Researcher</title>
   <link rel="icon" href="img/zirui.jpeg" type="image/jpeg">
-  <link rel="stylesheet" href="stylesheet.css?v=20261026-verifiable-tasks">
-  <script>
-    (function () {
-      const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      let savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem('theme');
-      } catch (error) {
-        // Storage may be unavailable in local previews.
-      }
-      const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : preferredTheme;
-      document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#191b1a' : '#ffffff';
-    })();
-  </script>
+  <link rel="stylesheet" href="stylesheet.css?v=20261230-corrections">
+  <script src="theme.js"></script>
 </head>
 
 <body>
@@ -49,6 +36,17 @@
   </header>
 
   <main class="page-shell">
+    <aside id="notifications" aria-label="Site notice">
+      <a class="notice-link" href="corrections.html">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 10a7 7 0 0 1 14 0c0 3 1 5 2 7H3c1-2 2-4 2-7Z M10 20a2.5 2.5 0 0 0 4 0"/>
+        </svg>
+        <span>A Note on Our Published Papers: What We Found Using GPT-6.3 Astra in Codex</span>
+        <time datetime="2026-12-30">Dec 30, 2026</time>
+        <span aria-hidden="true">→</span>
+      </a>
+    </aside>
+
     <section class="profile-intro" id="about" aria-labelledby="profile-name">
       <div class="profile-heading">
         <h1 id="profile-name">Zirui Chen <span lang="zh-CN">陈梓瑞</span></h1>
@@ -353,27 +351,5 @@
     <p>© 2026 Zirui Chen</p>
     <p>Last updated December 2026</p>
   </footer>
-
-  <script>
-    const themeToggle = document.querySelector('.theme-toggle');
-    function updateThemeControl() {
-      const isDark = document.documentElement.dataset.theme === 'dark';
-      themeToggle.setAttribute('aria-pressed', String(isDark));
-      themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-      document.querySelector('meta[name="theme-color"]').content = isDark ? '#191b1a' : '#ffffff';
-    }
-    updateThemeControl();
-    themeToggle.hidden = false;
-    themeToggle.addEventListener('click', function () {
-      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = nextTheme;
-      updateThemeControl();
-      try {
-        localStorage.setItem('theme', nextTheme);
-      } catch (error) {
-        // Theme switching still works without persistent storage.
-      }
-    });
-  </script>
 </body>
 </html>
