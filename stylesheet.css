@@ -197,6 +197,14 @@ html[data-theme="dark"] .moon-icon {
   max-width: 76ch;
 }
 
+.corrections-intro p + p {
+  margin-top: 12px;
+}
+
+.corrections-intro strong {
+  font-weight: 700;
+}
+
 .review-prompt {
   margin-top: 14px;
 }
